@@ -36,6 +36,7 @@ export const signup = async (request: FastifyRequest<{ Body: SignupRequest }>, r
     const token = request.server.jwt.sign(
       {
         userId: user.id,
+        displayName: user.displayName,
         email: user.email,
         role: user.role,
       },
@@ -106,6 +107,7 @@ export const login = async (request: FastifyRequest<{ Body: LoginRequest }>, rep
     const token = request.server.jwt.sign(
       {
         userId: user.id,
+        displayName: user.displayName,
         email: user.email,
         role: user.role,
       },
@@ -144,3 +146,10 @@ reply.setCookie("token", token, {
     });
   }
 };
+export const me = async (request: FastifyRequest, reply: FastifyReply) => {
+  console.log("User from JWT:", request.user) // Debug log to check the user object
+return{
+  user: request.user
+}
+}
+

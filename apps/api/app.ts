@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import Fastify from 'fastify';
 import { registerHelmet } from './plugins/helmet';
 import { registerCors } from './plugins/cors';

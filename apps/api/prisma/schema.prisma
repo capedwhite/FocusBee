@@ -31,3 +31,77 @@ model User {
   @@index([deletedAt])             // fast filter of deleted users
   @@map("users")                   // table name in postgres
 }
+model Course {
+  id          String        @id @default(uuid())
+  title       String
+  description String?
+  youtubeUrl  String
+  thumbnail   String?
+  duration    Int?          // in seconds
+  status      CourseStatus  @default(DRAFT)
+  createdAt   DateTime      @default(now())
+  chunks      VideoChunk[]
+  flashcards  Flashcard[]
+  summary     CourseSummary?
+  mcqQuestions McqQuestion[]
+
+  @@index([status])
+  @@map("courses")
+}
+
+enum CourseStatus {
+  DRAFT
+  PROCESSING
+  PUBLISHED
+  FAILED
+}
+
+model VideoChunk {
+  id         String   @id @default(uuid())
+  courseId   String
+  course     Course   @relation(fields: [courseId], references: [id])
+  content    String   // raw transcript text for this chunk
+  startTime  Float    // seconds from video start
+  endTime    Float
+  orderIndex Int
+
+  @@index([courseId])
+  @@map("video_chunks")
+}
+
+model Flashcard {
+  id         String  @id @default(uuid())
+  courseId   String
+  course     Course  @relation(fields: [courseId], references: [id])
+  front      String
+  back       String
+  orderIndex Int
+
+  @@index([courseId])
+  @@map("flashcards")
+}
+
+model CourseSummary {
+  id             String  @id @default(uuid())
+  courseId       String  @unique
+  course         Course  @relation(fields: [courseId], references: [id])
+  summary        String  // short summary of whole course
+  simplification String  // explain like im 5
+  realWorld      String  // real world applications
+  keyPoints      Json    // string[] of bullet points
+
+  @@map("course_summaries")
+}
+
+model McqQuestion {
+  id           String  @id @default(uuid())
+  courseId     String
+  course       Course  @relation(fields: [courseId], references: [id])
+  question     String
+  options      Json    // string[4]
+  correctIndex Int
+  orderIndex   Int
+
+  @@index([courseId])
+  @@map("mcq_questions")
+}

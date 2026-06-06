@@ -7,9 +7,11 @@
   --color-background: #F8FAFF;
   --color-surface: #FFFFFF;
   --color-text: #1E293B;
+  --color-textSecondary: #6B7280;
   --color-muted: #64748B;
   --color-danger: #DC2626;
   --color-success: #22C55E;
+  
 
   /* SPACING */
   /* --spacing-1: 4px;

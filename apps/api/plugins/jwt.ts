@@ -7,6 +7,10 @@ export const registerJwt = async (app: FastifyInstance) => {
     sign: {
       expiresIn: process.env.JWT_EXPIRES_IN || '7d',
     },
+    cookie: {
+    cookieName: "token",
+    signed: false
+  },
     decode: { complete: false },
     verify: {
       algorithms: ['HS256'],

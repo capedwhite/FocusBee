@@ -55,7 +55,7 @@ export default function SignupPage() {
           <h1 className="text-5xl font-bold mb-4" style={{ color: 'var(--color-text)' }}>
             Create your account
           </h1>
-          <p className="text-lg mb-12" style={{ color: 'var(--color-muted)' }}>
+          <p className="text-sm mb-12" style={{ color: 'var(--color-muted)' }}>
             Join FocusBee and start your journey towards focused learning and growth.
           </p>
 
@@ -122,10 +122,10 @@ export default function SignupPage() {
 
         {/* Right Side - Form */}
                <div className="p-10 rounded-2xl shadow-sm" style={{ backgroundColor: 'var(--color-surface)' }}>
-          <h2 className="text-4xl font-bold mb-2" style={{ color: 'var(--color-text)' }}>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: 'var(--color-text)' }}>
             Sign up for FocusBee
           </h2>
-          <p className="mb-8" style={{ color: 'var(--color-muted)' }}>
+          <p className="mb-8  text-sm" style={{ color: 'var(--color-muted)' }}>
             Start your learning adventure today!
           </p>
 
