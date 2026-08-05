@@ -37,7 +37,7 @@ export async function analyzeChunk(
   chunkText: string,
   chunkIndex: number,
   totalChunks: number
-): Promise {
+): Promise<ChunkAnalysis> {
 
   const prompt = `
 You are an educational AI assistant helping students with ADHD learn effectively.
@@ -102,7 +102,7 @@ const text = result.choices[0].message.content ?? ""
 export async function analyzeCourse(
   fullText: string,
   courseTitle: string
-): Promise {
+): Promise<CourseAnalysis> {
 
   // truncate if too long — Gemini 1.5 Flash has 1M token limit
   // but we keep it reasonable to stay fast and free
@@ -171,7 +171,7 @@ const result = await groq.chat.completions.create({
 // Gemini free tier: 15 requests per minute
 // add a delay between chunk calls so you don't hit the limit
 
-export function delay(ms: number): Promise {
+export function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 

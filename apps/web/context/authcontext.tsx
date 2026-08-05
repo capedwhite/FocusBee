@@ -3,15 +3,29 @@
 import { createContext, useContext, useEffect, useState } from "react"
 import { api } from "@/lib/axios"
 
-const AuthContext = createContext(null)
+type AuthUser = {
+  displayName?: string
+  email?: string
+  role?: string
+}
 
-export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null)
+type AuthContextValue = {
+  user: AuthUser | null
+  setUser: React.Dispatch<React.SetStateAction<AuthUser | null>>
+  loading: boolean
+}
+
+const AuthContext = createContext<AuthContextValue | undefined>(undefined)
+
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const [user, setUser] = useState<AuthUser | null>(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    api.get("/auth/me")
-      .then(res => setUser(res.data.user))
+    api
+      .get("/auth/me")
+      .then((res) => setUser(res.data.user))
+      .catch(() => setUser(null))
       .finally(() => setLoading(false))
   }, [])
 
@@ -22,4 +36,12 @@ export function AuthProvider({ children }) {
   )
 }
 
-export const useAuth = () => useContext(AuthContext)
+export const useAuth = () => {
+  const context = useContext(AuthContext)
+
+  if (!context) {
+    throw new Error("useAuth must be used within an AuthProvider")
+  }
+
+  return context
+}

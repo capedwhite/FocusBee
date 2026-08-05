@@ -6,6 +6,8 @@ import { registerRateLimit } from './plugins/rateLimit';
 import { registerJwt } from './plugins/jwt';
 import { registerCookie } from './plugins/cookie';
 import { registerAuthRoutes } from './routes/authRoutes';
+import { courseRoutes } from './routes/courseRoutes';
+import './workers/courseProcesser';
 
 const app = Fastify({
   logger: true,
@@ -30,6 +32,8 @@ const start = async () => {
   try {
     await registerPlugins();
     await registerAuthRoutes(app);
+    await courseRoutes(app);
+    
     
     const port = parseInt(process.env.PORT || '4000', 10);
     const host = process.env.HOST || '0.0.0.0';

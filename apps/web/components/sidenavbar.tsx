@@ -4,6 +4,7 @@ import { useState } from "react"
 import { usePathname } from "next/navigation"
 import { useAuth } from "@/context/authcontext"
 import Link from "next/link"
+import Image from "next/image"
 import {
   Home,
   BookOpen,
@@ -28,21 +29,25 @@ export default function SideNavBar() {
 
   const navItems = [
     { label: "Dashboard", icon: Home, href: "/dashboard" },
-    { label: "Courses", icon: BookOpen, href: "/dashboard/videocourse" },
+    { label: "Courses", icon: BookOpen, href: "/dashboard/courses" },
     { label: "Books", icon: Book, href: "/books" },
     { label: "Study Room", icon: Lightbulb, href: "/study-room" },
     { label: "AI Analysis", icon: Wand2, href: "/ai-analysis" },
   ]
 
   const isActive = (href: string) => {
-    return pathname.startsWith(href) || pathname === href
+    if (href === "/dashboard") {
+      return pathname === href
+    }
+
+    return pathname === href || pathname.startsWith(`${href}/`)
   }
 
   return (
     <div className="w-64 bg-white h-screen overflow-y-auto flex flex-col border-r border-secondary  sticky top-0">
       {/* Logo Section */}
       <div className="p-4 border-b border-secondary">
-      <img src="/Brand logo.png" alt="Focusbee Logo" className="w-60" />
+      <Image src="/Brand logo.png" alt="Focusbee Logo" width={240} height={48} className="h-auto w-60" priority />
       </div>
 
       {/* Navigation Items */}

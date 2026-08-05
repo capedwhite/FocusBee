@@ -1,159 +1,162 @@
-# Turborepo starter
+# Focusbee
 
-This Turborepo starter is maintained by the Turborepo core team.
+Focusbee is a modern learning platform that turns YouTube videos into structured educational content. The app currently supports user authentication, admin course creation, and AI-powered course processing for generating summaries, flashcards, and MCQ questions.
 
-## Using this example
+## What we have built so far
 
-Run the following command:
+So far, the project includes:
 
-```sh
-npx create-turbo@latest
+- A monorepo setup using pnpm and Turborepo
+- A Next.js frontend for the user experience
+- A Fastify backend API for authentication and course management
+- Prisma + PostgreSQL for data persistence
+- Redis + BullMQ for background course processing
+- AI-powered content generation using Groq
+- A reusable UI package for shared components
+
+## Main technologies
+
+### Languages
+
+- TypeScript for the full stack
+- SQL through Prisma models
+
+### Frontend
+
+- Next.js 16
+- React 19
+- Tailwind CSS
+- React Hook Form + Zod
+- Axios
+
+### Backend
+
+- Fastify
+- Prisma ORM
+- PostgreSQL
+- Redis
+- BullMQ
+- Argon2 for password hashing
+- JWT for authentication
+
+### AI / Processing
+
+- Groq SDK for AI-generated learning material
+- Background worker pipeline for video processing
+
+## Project structure
+
+```text
+apps/
+  api/           # Backend API and processing logic
+    app.ts
+    controller/
+    middleware/
+    plugins/
+    prisma/
+    queue/
+    redis/
+    routes/
+    services/
+    workers/
+  web/           # Frontend application
+    app/
+    components/
+    context/
+    lib/
+packages/
+  ui/            # Shared UI components
+  eslint-config/
+  typescript-config/
 ```
 
-## What's inside?
+## How the folders are organized
 
-This Turborepo includes the following packages/apps:
+### apps/api
 
-### Apps and Packages
+This is the backend. It contains:
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+- Routes for authentication and courses
+- Controllers for request handling
+- Middleware for auth and permission checks
+- Prisma schema and database connection
+- Queue setup for background jobs
+- Worker logic for processing uploaded course content
+- AI service functions for transcript analysis and content generation
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+### apps/web
 
-### Utilities
+This is the frontend. It contains:
 
-This Turborepo has some additional tools already setup for you:
+- Pages for login, signup, dashboard, and course views
+- Shared components like navbar and landing page
+- Auth context for managing user sessions
+- API client utilities
 
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+### packages/ui
 
-### Build
+This package holds reusable UI components that can be shared across apps.
 
-To build all apps and packages, run the following command:
+## Application flow
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+The current flow of the application is:
 
-```sh
-cd my-turborepo
-turbo build
+1. A user opens the web app.
+2. The frontend sends authentication requests to the API.
+3. Admin users can create a course by providing a YouTube link.
+4. The API saves the course as a draft and queues a background job.
+5. A worker fetches the video transcript, splits it into chunks, and sends it to the AI service.
+6. The AI generates:
+   - flashcards
+   - summaries
+   - real-world explanations
+   - MCQ questions
+7. The processed content is saved in the database.
+8. The course status changes from draft/processing to published, and it becomes available to users.
+
+## Current status
+
+The project is currently in the early-to-mid development stage with the core foundation in place:
+
+- project setup complete
+- monorepo structure ready
+- frontend and backend connected
+- authentication implemented
+- course creation and AI background processing pipeline implemented
+
+## Getting started
+
+### 1. Install dependencies
+
+```bash
+pnpm install
 ```
 
-Without global `turbo`, use your package manager:
+### 2. Configure environment variables
 
-```sh
-cd my-turborepo
-npx turbo build
-pnpm dlx turbo build
-pnpm exec turbo build
+Create a `.env` file in the API app with values such as:
+
+```env
+DATABASE_URL=your_postgres_connection_string
+REDIS_URL=your_redis_connection_string
+GROQ_API_KEY=your_groq_api_key
+PORT=4000
+HOST=0.0.0.0
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+### 3. Run the project
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo build --filter=docs
+```bash
+pnpm dev
 ```
 
-Without global `turbo`:
+This starts the full development environment for the monorepo.
 
-```sh
-npx turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
+## Notes
 
-### Develop
+This repo is still evolving, and the next steps will likely include:
 
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo dev
-pnpm exec turbo dev
-pnpm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-pnpm exec turbo login
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-pnpm exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+- improving the frontend experience
+- adding better admin dashboards
+- refining the course processing workflow
+- adding tests and deployment setup

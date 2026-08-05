@@ -1,11 +1,31 @@
-import { FastifyRequest, FastifyReply } from 'fastify'
+import { FastifyReply, FastifyRequest } from 'fastify'
 
 export async function authenticate(req: FastifyRequest, reply: FastifyReply) {
   try {
-    console.log("hitting middleware")
-    console.log("Authenticating user with token:", req.cookies.token) // Debug log to check the token
     await req.jwtVerify()
   } catch (err) {
-    reply.status(401).send({ message: 'Unauthorized' })
+    return reply.status(401).send({ message: 'Unauthorized' })
+  }
+}
+
+export const requireAuth = authenticate
+
+type JwtUser = {
+  role?: string
+}
+
+export const requireRole = (role: string) => {
+  return async (req: FastifyRequest, reply: FastifyReply) => {
+    await req.jwtVerify()
+
+    const user = req.user as JwtUser | undefined
+
+    if (!user) {
+      return reply.status(401).send({ message: 'Unauthorized' })
+    }
+
+    if (user.role !== role) {
+      return reply.status(403).send({ message: 'Forbidden' })
+    }
   }
 }
